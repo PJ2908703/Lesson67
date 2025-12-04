@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>no. of brainrots per 100 millieseconds</h1>
+        <p>
+            <span id="secs">00</span>
+            <span id="milsecs">00</span>
+        </p>
+
+        <button id="start">START counting brainrots per millieseconds</button>
+        <button id="stop">STOP counting brainrots per millieseconds</button>
+        <button id="reset">RESET counting brainrots per millieseconds</button>
+
+        <script>
+            window.onload = function() {
+
+                var secs = 0;
+                var milsecs = 0;
+
+                var appmilsecs = document.getElementById("milsecs");
+                var appsecs = document.getElementById("secs");
+
+                var butreset = document.getElementById("reset");
+                var butstart = document.getElementById("start");
+                var butstop = document.getElementById("stop");
+
+                var Interval;
+
+                butstart.onclick = function() {
+                    clearInterval(Interval);
+                    Interval = setInterval(startTimer, 10);
+                }
+
+                butstop.onclick = function() {
+                    clearInterval(Interval);
+                }
+
+                butreset.onclick = function() {
+                    clearInterval(Interval);
+                    secs = 0;
+                    milsecs = 0;
+                    appmilsecs.innerHTML = "00";
+                    appsecs.innerHTML = "00";
+                }
+
+                function startTimer() {
+
+                    milsecs++;
+
+                    if (milsecs <= 9) {
+                        appmilsecs.innerHTML = "0" + milsecs;
+                    }
+
+                    if (milsecs > 9) {
+                        appmilsecs.innerHTML = milsecs;
+                    }
+
+                    if (milsecs > 99) {
+                        secs++;
+                        appsecs.innerHTML = (secs <= 9 ? "0" : "") + secs;
+                        milsecs = 0;
+                        appmilsecs.innerHTML = "00";
+                    }
+
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>
